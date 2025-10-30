@@ -1,4 +1,4 @@
-# Домашнее задание к занятию "`Название занятия`" - `Фамилия и имя студента`
+# Домашнее задание к занятию "`«Система мониторинга Zabbix»`" - `Ефимов Вячеслав`
 
 
 ### Инструкция по выполнению домашнего задания
@@ -24,94 +24,65 @@
 
 ### Задание 1
 
-`Приведите ответ в свободной форме........`
 
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
+1.[Админка](https://github.com/IthnHuitn/Zabbix-HW1/blob/main/zabbix1-1.png)
+2.# Обновление пакетов
+sudo apt update
 
-```
-Поле для вставки кода...
-....
-....
-....
-....
-```
+# Установка PostgreSQL
+sudo apt install -y postgresql postgresql-contrib
 
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота 1](ссылка на скриншот 1)`
+# Запуск и включение автоматического запуска PostgreSQL
+sudo systemctl start postgresql
+sudo systemctl enable postgresql
 
+# Установка зависимостей
+sudo apt install -y wget curl gnupg2
 
----
+# Добавление репозитория Zabbix
+wget https://repo.zabbix.com/zabbix/6.4/debian/pool/main/z/zabbix-release/zabbix-release_6.4-1+debian11_all.deb
+sudo dpkg -i zabbix-release_6.4-1+debian11_all.deb
+sudo apt update
+
+# Установка Zabbix Server, Frontend и Agent
+sudo apt install -y zabbix-server-pgsql zabbix-frontend-php php7.4-pgsql zabbix-apache-conf zabbix-sql-scripts zabbix-agent
+
+# Переключение на пользователя postgres
+sudo -u postgres psql
+
+# В интерфейсе PostgreSQL выполняем:
+create user zabbix with password 'password123';
+create database zabbix owner zabbix;
+\q
+
+# Импорт начальной схемы
+sudo zcat /usr/share/zabbix-sql-scripts/postgresql/server.sql.gz | sudo -u zabbix psql zabbix
+
 
 ### Задание 2
 
 `Приведите ответ в свободной форме........`
 
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
-
-```
-Поле для вставки кода...
-....
-....
-....
-....
-```
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота 2](ссылка на скриншот 2)`
+1. [Hosts](https://github.com/IthnHuitn/Zabbix-HW1/blob/main/zabbix2-1.png)
+2. [zabbix agent1](https://github.com/IthnHuitn/Zabbix-HW1/blob/main/zabbix2-2.png)
+3. [zabbix agent2](https://github.com/IthnHuitn/Zabbix-HW1/blob/main/zabbix2-3.png)
+4. [Latest Data](https://github.com/IthnHuitn/Zabbix-HW1/blob/main/zabbix2-4.png)
 
 
----
+5. # Находим конфиг
+root@vm3:/home/evilmc# find / -name zabbix_agentd.conf
+/etc/zabbix/zabbix_agentd.conf
 
-### Задание 3
+# Находим IP-адрес Zabbix.Server в логе
+root@vm3:/home/evilmc# tail -f /var/log/zabbix/zabbix_agentd.log 
 
-`Приведите ответ в свободной форме........`
+# Прописываем в конфиг IP-адрес Zabbix.Server
+root@vm3:/home/evilmc# nano /etc/zabbix/zabbix_agentd.conf
 
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
+# Перезапускем Zabbix.Agent
+evilmc@vm3:~$ sudo systemctl restart zabbix-agent
 
-```
-Поле для вставки кода...
-....
-....
-....
-....
-```
+# Проверяем работоспособность Zabbix.Agent
+evilmc@vm3:~$ sudo systemctl status zabbix-agent
 
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
 
-### Задание 4
-
-`Приведите ответ в свободной форме........`
-
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
-
-```
-Поле для вставки кода...
-....
-....
-....
-....
-```
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
